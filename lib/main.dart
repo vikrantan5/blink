@@ -7,17 +7,18 @@ import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize Firebase
-  // Note: You need to add your firebase_options.dart file
-  // Run: flutterfire configure
+
+  // Initialize Firebase (disabled in test mode)
+  // To enable: Set TEST_MODE = false in AuthProvider and run: flutterfire configure
   try {
-    await Firebase.initializeApp();
+    // Uncomment the line below when Firebase is configured
+    // await Firebase.initializeApp();
+    print('Running in TEST MODE - Firebase disabled');
   } catch (e) {
     print('Firebase initialization error: $e');
     // App will still run without Firebase for UI testing
   }
-  
+
   runApp(const MyApp());
 }
 
